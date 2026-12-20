@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kingdom 331 – Transfer-Bewerbung</title>
+<style>
+:root{--bg:#f2f6fa;--card:#fff;--text:#14212e;--muted:#5b6b7b;--line:#d5dfe8;--acc:#0e8aa8;--acc-t:#fff;--ok:#1f9d63}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1620;--card:#142130;--text:#e6eef6;--muted:#8fa3b6;--line:#24384c;--acc:#35c4e0;--acc-t:#06222b;--ok:#4cd694}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+main{max-width:620px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.5rem;margin:.2em 0 .1em}.sub{color:var(--muted);margin:0 0 14px}
+.top{display:flex;justify-content:flex-end}.top select{width:auto;padding:6px 8px}
+.steps{display:flex;gap:6px;margin-bottom:16px}
+.steps div{flex:1;text-align:center;font-size:.8rem;padding:8px 4px;border-radius:8px;background:var(--card);border:1px solid var(--line);color:var(--muted)}
+.steps .on{background:var(--acc);color:var(--acc-t);border-color:var(--acc);font-weight:600}.steps .done{color:var(--ok);border-color:var(--ok)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.step{display:none}.step.on{display:block}
+h2{font-size:1.1rem;margin:0 0 6px}
+label{display:block;font-weight:600;font-size:.9rem;margin:14px 0 5px}
+.hint{color:var(--muted);font-size:.82rem;margin:4px 0 0}
+input,select,textarea{width:100%;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.drop{display:block;border:2px dashed var(--line);border-radius:12px;padding:22px;text-align:center;color:var(--muted);cursor:pointer;margin-top:8px;font-weight:400}
+.drop img{max-width:100%;max-height:220px;border-radius:8px;margin-top:10px}.drop input{display:none}
+.chk{display:flex;flex-wrap:wrap;gap:8px}.chk label{display:flex;align-items:center;gap:6px;margin:0;font-weight:400;border:1px solid var(--line);border-radius:8px;padding:8px 12px}.chk input{width:auto}
+.btns{display:flex;gap:10px;margin-top:20px}
+button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:12px 18px;cursor:pointer;background:var(--acc);color:var(--acc-t);flex:1}
+button.sec{background:transparent;color:var(--text);border:1px solid var(--line);flex:0 0 auto}button:disabled{opacity:.6}
+.err{color:#d6455d;font-size:.85rem;margin-top:8px;min-height:1.2em}.ok{color:var(--ok)}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><select id="lang"><option value="de">Deutsch</option><option value="en">English</option></select></div>
+<h1>👑 <span data-i="title"></span></h1>
+<p class="sub" data-i="sub"></p>
+<div class="steps"><div id="s1" class="on" data-i="st1"></div><div id="s2" data-i="st2"></div><div id="s3" data-i="st3"></div></div>
+<div class="card">
+<section class="step on" id="p1">
+<h2 data-i="h1"></h2><p class="hint" data-i="h1t"></p>
+<div class="row"><div><label for="pid" data-i="pid"></label><input id="pid" inputmode="numeric"></div>
+<div><label for="name" data-i="name"></label><input id="name"></div></div>
+<label data-i="shot1"></label>
+<label class="drop" for="f1"><span data-i="pick"></span><input type="file" id="f1" accept="image/*"><img id="i1" alt="" hidden></label>
+<div class="err" id="e1"></div>
+<div class="btns"><button onclick="go(2)" data-i="next"></button></div>
+</section>
+<section class="step" id="p2">
+<h2 data-i="h2"></h2><p class="hint" data-i="h2t"></p>
+<label class="drop" for="f2"><span data-i="pick"></span><input type="file" id="f2" accept="image/*"><img id="i2" alt="" hidden></label>
+<div class="btns"><button class="sec" onclick="go(1)" data-i="back"></button><button onclick="go(3)" data-i="next"></button></div>
+</section>
+<section class="step" id="p3">
+<h2 data-i="h3"></h2>
+<label for="ally" data-i="ally"></label><div class="chk" id="ally"></div>
+<label for="power" data-i="power"></label><input id="power" type="number" min="0" step="0.1"><p class="hint" data-i="powerh"></p>
+<label data-i="bld"></label>
+<div class="row3"><div><select id="bar"></select><p class="hint" data-i="bar"></p></div><div><select id="sta"></select><p class="hint" data-i="sta"></p></div><div><select id="ran"></select><p class="hint" data-i="ran"></p></div></div>
+<label data-i="troops"></label>
+<div class="row3"><div><select id="inf"></select><p class="hint" data-i="inf"></p></div><div><select id="cav"></select><p class="hint" data-i="cav"></p></div><div><select id="arc"></select><p class="hint" data-i="arc"></p></div></div>
+<label for="cur" data-i="cur"></label><input id="cur">
+<label for="dc" data-i="dc"></label><input id="dc">
+<label for="ref" data-i="ref"></label><input id="ref">
+<label for="drop" data-i="drop"></label><select id="drop"></select><p class="hint" data-i="droph"></p>
+<label for="win" data-i="win"></label><select id="win"></select>
+<label for="note" data-i="note"></label><textarea id="note" rows="3"></textarea>
+<div class="err" id="e3"></div>
+<div class="btns"><button class="sec" onclick="go(2)" data-i="back"></button><button id="sub" onclick="send()" data-i="submit"></button></div>
+</section>
+<section class="step" id="p4"><h2 class="ok" data-i="done"></h2><p data-i="donet"></p></section>
+</div>
+</main>
+<script>
+var C={
+ url:'https://zuczakllyyprtozcxhco.supabase.co',
+ key:'sb_publishable__7d-9wpUqApzM3UUeVIQrQ_iOu1SgLg',
+ alliances:['ZOO','CBA','40K','ANU'],
+ windows:[]                    // hier Transferfenster eintragen, z. B. '3. Jan 2027'
+};
+var G=['TG8','TG7','TG6','TG5','TG4'],TT=['T11','T10','T9','T8','T7','T6','T5'];
+var L={
+de:{title:'Transfer nach Kingdom 331',sub:'Bewirb dich für einen Platz in unserem Königreich.',st1:'1 Profil',st2:'2 Truppen',st3:'3 Details',h1:'Schritt 1: Dein Profil',h1t:'Player-ID und Name findest du im Governor-Profil im Spiel.',pid:'Player-ID *',name:'Spielername *',shot1:'Screenshot vom Governor-Profil',pick:'📸 Screenshot auswählen',next:'Weiter',back:'Zurück',h2:'Schritt 2: Truppenübersicht',h2t:'Governor-Profil → Squad → Screenshot der Truppenübersicht.',h3:'Schritt 3: Details',ally:'Welche Allianz(en)? *',power:'Macht (in Millionen) *',powerh:'850 Mio. = 850 eintragen.',bld:'Gebäudelevel *',troops:'Truppenstufe *',bar:'Kaserne',sta:'Stall',ran:'Schießstand',inf:'Infanterie',cav:'Kavallerie',arc:'Bogen',cur:'Aktuelle Allianz (optional)',dc:'Discord (optional)',ref:'Empfohlen von (optional)',drop:'Bereit, Macht für das Transferlimit zu senken? *',droph:'Eventuell musst du Truppen entlassen.',win:'Gewünschtes Transferfenster *',note:'Anmerkungen (optional)',submit:'Bewerbung absenden',done:'✅ Bewerbung gesendet',donet:'Die Allianzleitung prüft deine Bewerbung und meldet sich bei dir.',yes:'Ja',no:'Nein',sel:'– wählen –',flex:'Flexibel – jedes Fenster',req:'Bitte alle Pflichtfelder ausfüllen.',req1:'Bitte Player-ID und Namen eintragen.',fail:'Senden fehlgeschlagen. Bitte später erneut versuchen.'},
+en:{title:'Transfer to Kingdom 331',sub:'Apply for a spot in our kingdom.',st1:'1 Profile',st2:'2 Troops',st3:'3 Details',h1:'Step 1: Your profile',h1t:'Find your player ID and name on your in-game Governor Profile.',pid:'Player ID *',name:'Player name *',shot1:'Governor Profile screenshot',pick:'📸 Choose screenshot',next:'Next',back:'Back',h2:'Step 2: Troops overview',h2t:'Governor Profile → Squad → screenshot of the troops overview.',h3:'Step 3: Details',ally:'Which alliance(s)? *',power:'Power (in millions) *',powerh:'850M = enter 850.',bld:'Building levels *',troops:'Troop tiers *',bar:'Barracks',sta:'Stables',ran:'Range',inf:'Infantry',cav:'Cavalry',arc:'Archer',cur:'Current alliance (optional)',dc:'Discord (optional)',ref:'Referred by (optional)',drop:'Willing to drop power for the transfer limit? *',droph:'You may need to dismiss troops.',win:'Preferred transfer window *',note:'Notes (optional)',submit:'Submit application',done:'✅ Application sent',donet:'The alliance leadership will review it and get back to you.',yes:'Yes',no:'No',sel:'– select –',flex:'Flexible – any window',req:'Please fill in all required fields.',req1:'Please enter player ID and name.',fail:'Sending failed. Please try again later.'}};
+var lang=(navigator.language||'de').slice(0,2)==='en'?'en':'de';
+function $(i){return document.getElementById(i)}
+function t(k){return L[lang][k]}
+function opts(id,a,first){var s=$(id),v=s.value;s.innerHTML='<option value="">'+first+'</option>'+a.map(function(x){return '<option value="'+x[0]+'">'+x[1]+'</option>'}).join('');s.value=v}
+function render(){
+ document.documentElement.lang=lang;$('lang').value=lang;
+ document.querySelectorAll('[data-i]').forEach(function(e){e.textContent=t(e.getAttribute('data-i'))});
+ var g=G.map(function(x){return[x,x]}),tt=TT.map(function(x){return[x,x]});
+ ['bar','sta','ran'].forEach(function(i){opts(i,g,'–')});['inf','cav','arc'].forEach(function(i){opts(i,tt,'–')});
+ opts('drop',[['ja',t('yes')],['nein',t('no')]],t('sel'));
+ opts('win',[['Flexibel',t('flex')]].concat(C.windows.map(function(w){return[w,w]})),t('sel'));
+}
+$('lang').onchange=function(){lang=this.value;render()};
+$('ally').innerHTML=C.alliances.map(function(a){return '<label><input type="checkbox" value="'+a+'"> '+a+'</label>'}).join('');
+render();
+function prev(f,i){$(f).onchange=function(){var x=this.files[0];if(!x)return;$(i).src=URL.createObjectURL(x);$(i).hidden=false}}
+prev('f1','i1');prev('f2','i2');
+function go(n){
+ if(n===2&&(!$('pid').value.trim()||!$('name').value.trim())){$('e1').textContent=t('req1');return}
+ $('e1').textContent='';
+ document.querySelectorAll('.step').forEach(function(s){s.classList.remove('on')});$('p'+n).classList.add('on');
+ for(var k=1;k<=3;k++)$('s'+k).className=k===n?'on':(k<n?'done':'');
+ window.scrollTo(0,0)
+}
+function upload(file,path){
+ return fetch(C.url+'/storage/v1/object/screenshots/'+path,{method:'POST',headers:{apikey:C.key,'Content-Type':file.type||'image/jpeg','x-upsert':'false'},body:file}).then(function(r){if(!r.ok)throw new Error('upload');return path})
+}
+function ext(f){var m=(f.name||'').match(/\.(\w{2,5})$/);return m?m[1].toLowerCase():'jpg'}
+function send(){
+ var ally=[].slice.call(document.querySelectorAll('#ally input:checked')).map(function(x){return x.value});
+ var need=['power','bar','sta','ran','inf','cav','arc','drop','win'];
+ for(var i=0;i<need.length;i++){if(!$(need[i]).value.trim()){$('e3').textContent=t('req');return}}
+ if(!ally.length){$('e3').textContent=t('req');return}
+ $('e3').textContent='';$('sub').disabled=true;
+ var id=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2));
+ var f1=$('f1').files[0],f2=$('f2').files[0];
+ Promise.all([f1?upload(f1,id+'/profile.'+ext(f1)):null,f2?upload(f2,id+'/troops.'+ext(f2)):null]).then(function(p){
+  var v=function(k){return $(k).value.trim()||null};
+  var body={player_id:v('pid'),name:v('name'),power_m:parseFloat($('power').value),barracks:v('bar'),stables:v('sta'),range_lvl:v('ran'),inf:v('inf'),cav:v('cav'),arc:v('arc'),alliances:ally.join(', '),current_alliance:v('cur'),discord:v('dc'),referred_by:v('ref'),drop_power:v('drop'),transfer_window:v('win'),note:v('note'),profile_path:p[0],troops_path:p[1]};
+  return fetch(C.url+'/rest/v1/applications',{method:'POST',headers:{apikey:C.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(body)})
+ }).then(function(r){
+  if(!r.ok)throw new Error('insert');
+  document.querySelectorAll('.step').forEach(function(s){s.classList.remove('on')});$('p4').classList.add('on');
+  for(var k=1;k<=3;k++)$('s'+k).className='done';window.scrollTo(0,0)
+ }).catch(function(){$('e3').textContent=t('fail');$('sub').disabled=false})
+}
+</script>
+</body>
+</html>
