@@ -108,7 +108,7 @@ function go(n){
  window.scrollTo(0,0)
 }
 function upload(file,path){
- return fetch(C.url+'/storage/v1/object/screenshots/'+path,{method:'POST',headers:{apikey:C.key,'Content-Type':file.type||'image/jpeg','x-upsert':'false'},body:file}).then(function(r){if(!r.ok)throw new Error('upload');return path})
+ return fetch(C.url+'/storage/v1/object/screenshots/'+path,{method:'POST',headers:{apikey:C.key,'Content-Type':file.type||'image/jpeg','x-upsert':'false'},body:file}).then(function(r){if(!r.ok)return r.text().then(function(x){throw new Error('Upload '+r.status+': '+x.slice(0,150))});return path})
 }
 function ext(f){var m=(f.name||'').match(/\.(\w{2,5})$/);return m?m[1].toLowerCase():'jpg'}
 function send(){
@@ -124,10 +124,10 @@ function send(){
   var body={player_id:v('pid'),name:v('name'),power_m:parseFloat($('power').value),barracks:v('bar'),stables:v('sta'),range_lvl:v('ran'),inf:v('inf'),cav:v('cav'),arc:v('arc'),alliances:ally.join(', '),current_alliance:v('cur'),discord:v('dc'),referred_by:v('ref'),drop_power:v('drop'),transfer_window:v('win'),note:v('note'),profile_path:p[0],troops_path:p[1]};
   return fetch(C.url+'/rest/v1/applications',{method:'POST',headers:{apikey:C.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(body)})
  }).then(function(r){
-  if(!r.ok)throw new Error('insert');
+  if(!r.ok)return r.text().then(function(x){throw new Error('Speichern '+r.status+': '+x.slice(0,150))});
   document.querySelectorAll('.step').forEach(function(s){s.classList.remove('on')});$('p4').classList.add('on');
   for(var k=1;k<=3;k++)$('s'+k).className='done';window.scrollTo(0,0)
- }).catch(function(){$('e3').textContent=t('fail');$('sub').disabled=false})
+ }).catch(function(e){$('e3').textContent=t('fail')+' ['+(e&&e.message||e)+']';$('sub').disabled=false})
 }
 </script>
 </body>
