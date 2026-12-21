@@ -70,16 +70,33 @@ function render(a){
   +'<div class="acts">'
   +(x.profile_path?'<button class="sec" onclick="shot(\''+esc(x.profile_path)+'\')">Profil-Screenshot</button>':'')
   +(x.troops_path?'<button class="sec" onclick="shot(\''+esc(x.troops_path)+'\')">Truppen-Screenshot</button>':'')
-  +'<button onclick="setS(\''+esc(x.id)+'\',\'angenommen\')">Annehmen</button><button class="sec" onclick="setS(\''+esc(x.id)+'\',\'abgelehnt\')">Ablehnen</button><button class="sec" onclick="setS(\''+esc(x.id)+'\',\'neu\')">Zurück auf neu</button></div></div>'
+  +'<button onclick="setS(\''+esc(x.id)+'\',\'angenommen\')">Annehmen</button><button class="sec" onclick="setS(\''+esc(x.id)+'\',\'abgelehnt\')">Ablehnen</button><button class="sec" onclick="setS(\''+esc(x.id)+'\',\'neu\')">Zurück auf neu</button><button class="sec" style="color:var(--bad)" onclick="del(\''+esc(x.id)+'\',\''+esc(x.profile_path||'')+'\',\''+esc(x.troops_path||'')+'\')">Löschen</button></div></div>'
  }).join('')
+}
+function del(id,a,b){
+ if(!confirm('Bewerbung endgültig löschen?'))return;
+ fetch(C.url+'/rest/v1/applications?id=eq.'+encodeURIComponent(id),{method:'DELETE',headers:H({Prefer:'return=representation'})})
+ .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+ .then(function(rows){
+  if(!rows.length)throw new Error('keine Berechtigung');
+  var p=[a,b].filter(Boolean);
+  if(p.length)fetch(C.url+'/storage/v1/object/screenshots',{method:'DELETE',headers:H({'Content-Type':'application/json'}),body:JSON.stringify({prefixes:p})}).catch(function(){});
+  load()
+ }).catch(function(){alert('Löschen fehlgeschlagen. Bitte das SQL-Update in Supabase ausführen.')})
 }
 function setS(id,s){
  fetch(C.url+'/rest/v1/applications?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:H({'Content-Type':'application/json',Prefer:'return=minimal'}),body:JSON.stringify({status:s})}).then(load)
 }
 function shot(p){
- var w=window.open('','_blank');
- fetch(C.url+'/storage/v1/object/sign/screenshots/'+p,{method:'POST',headers:H({'Content-Type':'application/json'}),body:JSON.stringify({expiresIn:600})})
- .then(function(r){return r.json()}).then(function(j){w.location=C.url+'/storage/v1'+j.signedURL}).catch(function(){if(w)w.close()})
+ var ov=document.createElement('div');
+ ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;overflow:auto';
+ ov.innerHTML='<div style="color:#fff">Lädt…</div>';
+ ov.onclick=function(){if(ov.u)URL.revokeObjectURL(ov.u);ov.remove()};
+ document.body.appendChild(ov);
+ fetch(C.url+'/storage/v1/object/authenticated/screenshots/'+p,{headers:H()})
+ .then(function(r){if(!r.ok)return r.text().then(function(x){throw new Error(r.status+' '+x.slice(0,120))});return r.blob()})
+ .then(function(b){ov.u=URL.createObjectURL(b);ov.innerHTML='<img src="'+ov.u+'" style="max-width:100%;max-height:88vh;border-radius:8px"><div style="color:#fff;margin-top:10px">Tippen zum Schließen</div>'})
+ .catch(function(e){ov.innerHTML='<div style="color:#fff;text-align:center">Screenshot konnte nicht geladen werden.<br>'+esc(e.message)+'<br><br>Tippen zum Schließen</div>'})
 }
 </script>
 </body>
