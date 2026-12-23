@@ -64,9 +64,9 @@ function render(a){
   var d=new Date(x.created_at).toLocaleString('de-DE');
   return '<div class="card"><div class="head"><strong>'+esc(x.name)+' <span class="muted">#'+esc(x.player_id)+'</span></strong><span class="badge '+esc(x.status)+'">'+esc(x.status)+'</span></div>'
   +'<div class="muted">'+esc(d)+'</div><div class="grid">'
-  +row('Macht',x.power_m+' Mio.')+row('Allianzen',x.alliances)
+  +row('Macht',x.power_m+' Mio.')+row('Allianzen',x.alliances)+row('Prüfungslevel',x.mystic_trial)+row('Königreich/Server',x.origin_server)
   +row('Kaserne',x.barracks)+row('Inf',x.inf)+row('Stall',x.stables)+row('Kav',x.cav)+row('Schießstand',x.range_lvl)+row('Bogen',x.arc)
-  +row('Aktuell',x.current_alliance)+row('Discord',x.discord)+row('Empfohlen',x.referred_by)+row('Macht senken',x.drop_power)+row('Fenster',x.transfer_window)+'</div>'
+  +row('Kommt aus Allianz',x.current_alliance)+row('Discord',x.discord)+row('Empfohlen',x.referred_by)+row('Macht senken',x.drop_power)+row('Fenster',x.transfer_window)+'</div>'
   +(x.note?'<div>'+esc(x.note)+'</div>':'')
   +'<div class="acts">'
   +(x.profile_path?'<button class="sec" onclick="shot(\''+esc(x.profile_path)+'\')">Profil-Screenshot</button>':'')
