@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>K331 Admin – Bewerbungen</title>
+<title>K331 Admin</title>
 <style>
 :root{--bg:#f2f6fa;--card:#fff;--text:#14212e;--muted:#5b6b7b;--line:#d5dfe8;--acc:#0e8aa8;--acc-t:#fff;--ok:#1f9d63;--bad:#d6455d}
 @media (prefers-color-scheme:dark){:root{--bg:#0d1620;--card:#142130;--text:#e6eef6;--muted:#8fa3b6;--line:#24384c;--acc:#35c4e0;--acc-t:#06222b;--ok:#4cd694;--bad:#ff7d92}}
@@ -16,6 +16,7 @@ input,select{font:inherit;color:var(--text);background:var(--bg);border:1px soli
 button{font:inherit;font-weight:600;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;background:var(--acc);color:var(--acc-t)}
 button.sec{background:transparent;color:var(--text);border:1px solid var(--line)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.top{display:flex;justify-content:flex-end;margin-bottom:6px}.top select{width:auto;padding:6px 8px}
 .bar{display:flex;gap:8px;margin-bottom:12px}.bar select{flex:1}
 .head{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
 .badge{font-size:.75rem;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
@@ -27,79 +28,88 @@ button.sec{background:transparent;color:var(--text);border:1px solid var(--line)
 </head>
 <body>
 <main>
-<h1>👑 Bewerbungen Kingdom 331</h1>
+<div class="top"><select id="lang"><option value="de">Deutsch</option><option value="en">English</option></select></div>
+<h1>👑 <span data-i="title"></span></h1>
 <div id="login" class="card">
- <input id="em" type="email" placeholder="E-Mail" autocomplete="username" style="margin-bottom:8px">
- <input id="pw" type="password" placeholder="Passwort" autocomplete="current-password" style="margin-bottom:8px">
- <button onclick="doLogin()">Anmelden</button><div class="err" id="le"></div>
+ <input id="em" type="email" autocomplete="username" style="margin-bottom:8px">
+ <input id="pw" type="password" autocomplete="current-password" style="margin-bottom:8px">
+ <button onclick="doLogin()" data-i="login"></button><div class="err" id="le"></div>
 </div>
 <div id="app" hidden>
- <div class="bar"><select id="flt" onchange="load()"><option value="">Alle</option><option>neu</option><option>angenommen</option><option>abgelehnt</option></select><button class="sec" onclick="load()">Neu laden</button><button class="sec" onclick="logout()">Abmelden</button></div>
- <div class="bar" style="flex-wrap:wrap"><button class="sec" style="color:var(--bad)" onclick="bulkDel('abgelehnt')">Alle abgelehnten löschen</button><button class="sec" style="color:var(--bad)" onclick="bulkDel('angenommen')">Alle angenommenen löschen</button></div>
+ <div class="bar"><select id="flt" onchange="load()"><option value=""></option><option value="neu"></option><option value="angenommen"></option><option value="abgelehnt"></option></select><button class="sec" onclick="load()" data-i="reload"></button><button class="sec" onclick="logout()" data-i="logout"></button></div>
+ <div class="bar" style="flex-wrap:wrap"><button class="sec" style="color:var(--bad)" onclick="bulkDel('abgelehnt')" data-i="bulkR"></button><button class="sec" style="color:var(--bad)" onclick="bulkDel('angenommen')" data-i="bulkA"></button></div>
  <div id="list"></div>
 </div>
 </main>
 <script>
 var C={url:'https://zuczakllyyprtozcxhco.supabase.co',key:'sb_publishable__7d-9wpUqApzM3UUeVIQrQ_iOu1SgLg'};
-var tok=null;
+var L={
+de:{title:'Bewerbungen Kingdom 331',em:'E-Mail',pw:'Passwort',login:'Anmelden',lfail:'Anmeldung fehlgeschlagen.',all:'Alle',neu:'neu',angenommen:'angenommen',abgelehnt:'abgelehnt',reload:'Neu laden',logout:'Abmelden',bulkR:'Alle abgelehnten löschen',bulkA:'Alle angenommenen löschen',none:'Keine Bewerbungen.',loadfail:'Laden fehlgeschlagen. Bitte neu anmelden.',power:'Macht',mio:'Mio.',ally:'Allianzen',bar:'Kaserne',inf:'Inf',sta:'Stall',cav:'Kav',ran:'Schießstand',arc:'Bogen',mys:'Prüfungslevel',srv:'Königreich/Server',from:'Kommt aus Allianz',dc:'Discord',ref:'Empfohlen',drop:'Macht senken',win:'Fenster',s1:'Profil-Screenshot',s2:'Truppen-Screenshot',acc:'Annehmen',rej:'Ablehnen',back:'Zurück auf neu',del:'Löschen',cdel:'Bewerbung endgültig löschen?',cbulk:'Alle Bewerbungen endgültig löschen mit Status: ',nobulk:'Keine Bewerbungen mit diesem Status.',delfail:'Löschen fehlgeschlagen. Bitte das SQL-Update in Supabase ausführen.',loading:'Lädt…',close:'Tippen zum Schließen',shotfail:'Screenshot konnte nicht geladen werden.',yes:'Ja',no:'Nein',w1:'Offener Transfer',w2:'Spezialticket',w3:'Normales Ticket',flex:'Flexibel'},
+en:{title:'Applications Kingdom 331',em:'Email',pw:'Password',login:'Log in',lfail:'Login failed.',all:'All',neu:'new',angenommen:'accepted',abgelehnt:'rejected',reload:'Reload',logout:'Log out',bulkR:'Delete all rejected',bulkA:'Delete all accepted',none:'No applications.',loadfail:'Loading failed. Please log in again.',power:'Power',mio:'M',ally:'Alliances',bar:'Barracks',inf:'Inf',sta:'Stables',cav:'Cav',ran:'Range',arc:'Archer',mys:'Mystic Trial',srv:'Kingdom/Server',from:'Coming from alliance',dc:'Discord',ref:'Referred by',drop:'Drop power',win:'Window',s1:'Profile screenshot',s2:'Troops screenshot',acc:'Accept',rej:'Reject',back:'Back to new',del:'Delete',cdel:'Delete this application permanently?',cbulk:'Permanently delete all applications with status: ',nobulk:'No applications with this status.',delfail:'Delete failed. Please run the SQL update in Supabase.',loading:'Loading…',close:'Tap to close',shotfail:'Could not load screenshot.',yes:'Yes',no:'No',w1:'Open transfer',w2:'Special ticket',w3:'Normal ticket',flex:'Flexible'}};
+var VM={ja:'yes',nein:'no','Offener Transfer':'w1','Spezialticket':'w2','Normales Ticket':'w3','Flexibel':'flex'};
+var lang='de',tok=null,data=null;
+try{lang=localStorage.getItem('k331lang')||((navigator.language||'de').slice(0,2)==='en'?'en':'de')}catch(e){lang=(navigator.language||'de').slice(0,2)==='en'?'en':'de'}
 function $(i){return document.getElementById(i)}
+function t(k){return L[lang][k]||k}
+function tv(v){return v&&VM[v]?t(VM[v]):v}
 function H(extra){var h={apikey:C.key,Authorization:'Bearer '+tok};for(var k in extra)h[k]=extra[k];return h}
 function esc(s){return String(s==null?'–':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function applyLang(){
+ document.documentElement.lang=lang;$('lang').value=lang;
+ document.querySelectorAll('[data-i]').forEach(function(e){e.textContent=t(e.getAttribute('data-i'))});
+ $('em').placeholder=t('em');$('pw').placeholder=t('pw');
+ var o=$('flt').options;o[0].textContent=t('all');o[1].textContent=t('neu');o[2].textContent=t('angenommen');o[3].textContent=t('abgelehnt');
+ if(data)render(data)
+}
+$('lang').onchange=function(){lang=this.value;try{localStorage.setItem('k331lang',lang)}catch(e){}applyLang()};
 function doLogin(){
  fetch(C.url+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:C.key,'Content-Type':'application/json'},body:JSON.stringify({email:$('em').value.trim(),password:$('pw').value})})
  .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error();return j})})
- .then(function(j){tok=j.access_token;$('login').hidden=true;$('app').hidden=false;load()})
- .catch(function(){$('le').textContent='Anmeldung fehlgeschlagen.'})
+ .then(function(j){tok=j.access_token;$('le').textContent='';$('login').hidden=true;$('app').hidden=false;load()})
+ .catch(function(){$('le').textContent=t('lfail')})
 }
-function logout(){tok=null;$('app').hidden=true;$('login').hidden=false;$('pw').value=''}
+function logout(){tok=null;data=null;$('app').hidden=true;$('login').hidden=false;$('pw').value=''}
 function load(){
  var f=$('flt').value,q='?select=*&order=created_at.desc'+(f?'&status=eq.'+encodeURIComponent(f):'');
- fetch(C.url+'/rest/v1/applications'+q,{headers:H()}).then(function(r){if(!r.ok)throw new Error();return r.json()}).then(render)
- .catch(function(){$('list').innerHTML='<p class="err">Laden fehlgeschlagen. Bitte neu anmelden.</p>'})
+ fetch(C.url+'/rest/v1/applications'+q,{headers:H()}).then(function(r){if(!r.ok)throw new Error();return r.json()}).then(function(a){data=a;render(a)})
+ .catch(function(){data=null;$('list').innerHTML='<p class="err">'+esc(t('loadfail'))+'</p>'})
 }
-function row(k,v){return '<div><span>'+k+':</span> '+esc(v)+'</div>'}
+function row(k,v){return '<div><span>'+esc(t(k))+':</span> '+esc(v)+'</div>'}
 function render(a){
- if(!a.length){$('list').innerHTML='<p class="muted">Keine Bewerbungen.</p>';return}
+ if(!a.length){$('list').innerHTML='<p class="muted">'+esc(t('none'))+'</p>';return}
  $('list').innerHTML=a.map(function(x){
-  var d=new Date(x.created_at).toLocaleString('de-DE');
-  return '<div class="card"><div class="head"><strong>'+esc(x.name)+' <span class="muted">#'+esc(x.player_id)+'</span></strong><span class="badge '+esc(x.status)+'">'+esc(x.status)+'</span></div>'
+  var d=new Date(x.created_at).toLocaleString(lang==='de'?'de-DE':'en-GB');
+  return '<div class="card"><div class="head"><strong>'+esc(x.name)+' <span class="muted">#'+esc(x.player_id)+'</span></strong><span class="badge '+esc(x.status)+'">'+esc(t(x.status))+'</span></div>'
   +'<div class="muted">'+esc(d)+'</div><div class="grid">'
-  +row('Macht',x.power_m+' Mio.')+row('Allianzen',x.alliances)+row('Prüfungslevel',x.mystic_trial)+row('Königreich/Server',x.origin_server)
-  +row('Kaserne',x.barracks)+row('Inf',x.inf)+row('Stall',x.stables)+row('Kav',x.cav)+row('Schießstand',x.range_lvl)+row('Bogen',x.arc)
-  +row('Kommt aus Allianz',x.current_alliance)+row('Discord',x.discord)+row('Empfohlen',x.referred_by)+row('Macht senken',x.drop_power)+row('Fenster',x.transfer_window)+'</div>'
+  +row('power',x.power_m+' '+t('mio'))+row('ally',x.alliances)+row('mys',x.mystic_trial)+row('srv',x.origin_server)+row('from',x.current_alliance)
+  +row('bar',x.barracks)+row('inf',x.inf)+row('sta',x.stables)+row('cav',x.cav)+row('ran',x.range_lvl)+row('arc',x.arc)
+  +row('dc',x.discord)+row('ref',x.referred_by)+row('drop',tv(x.drop_power))+row('win',tv(x.transfer_window))+'</div>'
   +(x.note?'<div>'+esc(x.note)+'</div>':'')
   +'<div class="acts">'
-  +(x.profile_path?'<button class="sec" onclick="shot(\''+esc(x.profile_path)+'\')">Profil-Screenshot</button>':'')
-  +(x.troops_path?'<button class="sec" onclick="shot(\''+esc(x.troops_path)+'\')">Truppen-Screenshot</button>':'')
-  +'<button onclick="setS(\''+esc(x.id)+'\',\'angenommen\')">Annehmen</button><button class="sec" onclick="setS(\''+esc(x.id)+'\',\'abgelehnt\')">Ablehnen</button><button class="sec" onclick="setS(\''+esc(x.id)+'\',\'neu\')">Zurück auf neu</button><button class="sec" style="color:var(--bad)" onclick="del(\''+esc(x.id)+'\',\''+esc(x.profile_path||'')+'\',\''+esc(x.troops_path||'')+'\')">Löschen</button></div></div>'
+  +(x.profile_path?'<button class="sec" onclick="shot(\''+esc(x.profile_path)+'\')">'+esc(t('s1'))+'</button>':'')
+  +(x.troops_path?'<button class="sec" onclick="shot(\''+esc(x.troops_path)+'\')">'+esc(t('s2'))+'</button>':'')
+  +'<button onclick="setS(\''+esc(x.id)+'\',\'angenommen\')">'+esc(t('acc'))+'</button><button class="sec" onclick="setS(\''+esc(x.id)+'\',\'abgelehnt\')">'+esc(t('rej'))+'</button><button class="sec" onclick="setS(\''+esc(x.id)+'\',\'neu\')">'+esc(t('back'))+'</button><button class="sec" style="color:var(--bad)" onclick="del(\''+esc(x.id)+'\',\''+esc(x.profile_path||'')+'\',\''+esc(x.troops_path||'')+'\')">'+esc(t('del'))+'</button></div></div>'
  }).join('')
 }
+function rmFiles(p){if(p.length)fetch(C.url+'/storage/v1/object/screenshots',{method:'DELETE',headers:H({'Content-Type':'application/json'}),body:JSON.stringify({prefixes:p})}).catch(function(){})}
 function del(id,a,b){
- if(!confirm('Bewerbung endgültig löschen?'))return;
+ if(!confirm(t('cdel')))return;
  fetch(C.url+'/rest/v1/applications?id=eq.'+encodeURIComponent(id),{method:'DELETE',headers:H({Prefer:'return=representation'})})
  .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
- .then(function(rows){
-  if(!rows.length)throw new Error('keine Berechtigung');
-  var p=[a,b].filter(Boolean);
-  if(p.length)fetch(C.url+'/storage/v1/object/screenshots',{method:'DELETE',headers:H({'Content-Type':'application/json'}),body:JSON.stringify({prefixes:p})}).catch(function(){});
-  load()
- }).catch(function(){alert('Löschen fehlgeschlagen. Bitte das SQL-Update in Supabase ausführen.')})
+ .then(function(rows){if(!rows.length)throw new Error('denied');rmFiles([a,b].filter(Boolean));load()})
+ .catch(function(){alert(t('delfail'))})
 }
 function bulkDel(s){
- if(!confirm('Alle Bewerbungen mit Status "'+s+'" endgültig löschen?'))return;
+ if(!confirm(t('cbulk')+t(s)))return;
  fetch(C.url+'/rest/v1/applications?select=profile_path,troops_path&status=eq.'+encodeURIComponent(s),{headers:H()})
  .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
  .then(function(rows){
-  if(!rows.length){alert('Keine Bewerbungen mit diesem Status.');return}
+  if(!rows.length){alert(t('nobulk'));return}
   var p=[];rows.forEach(function(x){if(x.profile_path)p.push(x.profile_path);if(x.troops_path)p.push(x.troops_path)});
   return fetch(C.url+'/rest/v1/applications?status=eq.'+encodeURIComponent(s),{method:'DELETE',headers:H({Prefer:'return=representation'})})
   .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
-  .then(function(d){
-   if(!d.length)throw new Error('keine Berechtigung');
-   if(p.length)fetch(C.url+'/storage/v1/object/screenshots',{method:'DELETE',headers:H({'Content-Type':'application/json'}),body:JSON.stringify({prefixes:p})}).catch(function(){});
-   load()
-  })
- }).catch(function(){alert('Löschen fehlgeschlagen. Bitte das SQL-Update in Supabase ausführen.')})
+  .then(function(d){if(!d.length)throw new Error('denied');rmFiles(p);load()})
+ }).catch(function(){alert(t('delfail'))})
 }
 function setS(id,s){
  fetch(C.url+'/rest/v1/applications?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:H({'Content-Type':'application/json',Prefer:'return=minimal'}),body:JSON.stringify({status:s})}).then(load)
@@ -107,14 +117,15 @@ function setS(id,s){
 function shot(p){
  var ov=document.createElement('div');
  ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;overflow:auto';
- ov.innerHTML='<div style="color:#fff">Lädt…</div>';
+ ov.innerHTML='<div style="color:#fff">'+esc(t('loading'))+'</div>';
  ov.onclick=function(){if(ov.u)URL.revokeObjectURL(ov.u);ov.remove()};
  document.body.appendChild(ov);
  fetch(C.url+'/storage/v1/object/authenticated/screenshots/'+p,{headers:H()})
  .then(function(r){if(!r.ok)return r.text().then(function(x){throw new Error(r.status+' '+x.slice(0,120))});return r.blob()})
- .then(function(b){ov.u=URL.createObjectURL(b);ov.innerHTML='<img src="'+ov.u+'" style="max-width:100%;max-height:88vh;border-radius:8px"><div style="color:#fff;margin-top:10px">Tippen zum Schließen</div>'})
- .catch(function(e){ov.innerHTML='<div style="color:#fff;text-align:center">Screenshot konnte nicht geladen werden.<br>'+esc(e.message)+'<br><br>Tippen zum Schließen</div>'})
+ .then(function(b){ov.u=URL.createObjectURL(b);ov.innerHTML='<img src="'+ov.u+'" style="max-width:100%;max-height:88vh;border-radius:8px"><div style="color:#fff;margin-top:10px">'+esc(t('close'))+'</div>'})
+ .catch(function(e){ov.innerHTML='<div style="color:#fff;text-align:center">'+esc(t('shotfail'))+'<br>'+esc(e.message)+'<br><br>'+esc(t('close'))+'</div>'})
 }
+applyLang();
 </script>
 </body>
 </html>
