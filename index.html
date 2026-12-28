@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -33,7 +33,7 @@ button.sec{background:transparent;color:var(--text);border:1px solid var(--line)
 </head>
 <body>
 <main>
-<div class="top"><select id="lang"><option value="de">Deutsch</option><option value="en">English</option></select></div>
+<div class="top"><select id="lang"><option value="en">English</option><option value="de">Deutsch</option></select></div>
 <h1>👑 <span data-i="title"></span></h1>
 <p class="sub" data-i="sub"></p>
 <div class="steps"><div id="s1" class="on" data-i="st1"></div><div id="s2" data-i="st2"></div><div id="s3" data-i="st3"></div></div>
@@ -85,7 +85,7 @@ var G=['TG8','TG7','TG6','TG5','TG4'],TT=['T11','T10','T9','T8','T7','T6','T5'];
 var L={
 de:{title:'Transfer nach Kingdom 331',sub:'Bewirb dich für einen Platz in unserem Königreich.',st1:'1 Profil',st2:'2 Truppen',st3:'3 Details',h1:'Schritt 1: Dein Profil',h1t:'Player-ID und Name findest du im Governor-Profil im Spiel.',pid:'Player-ID *',name:'Spielername *',shot1:'Screenshot vom Governor-Profil',pick:'📸 Screenshot auswählen',next:'Weiter',back:'Zurück',h2:'Schritt 2: Truppenübersicht',h2t:'Governor-Profil → Squad → Screenshot der Truppenübersicht.',h3:'Schritt 3: Details',ally:'Welche Allianz(en)? *',power:'Macht (in Millionen) *',powerh:'850 Mio. = 850 eintragen.',bld:'Gebäudelevel *',troops:'Truppenstufe *',bar:'Kaserne',sta:'Stall',ran:'Schießstand',inf:'Infanterie',cav:'Kavallerie',arc:'Bogen',cur:'Aus welcher Allianz kommst du? *',dc:'Discord (optional)',ref:'Empfohlen von (optional)',drop:'Bereit, Macht für das Transferlimit zu senken? *',droph:'Eventuell musst du Truppen entlassen.',win:'Gewünschtes Transferfenster *',note:'Anmerkungen (optional)',submit:'Bewerbung absenden',done:'✅ Bewerbung gesendet',donet:'Die Allianzleitung prüft deine Bewerbung und meldet sich bei dir.',yes:'Ja',no:'Nein',mys:'Mystisches Prüfungslevel *',srv:'Aus welchem Königreich / Server kommst du? *',w1:'Offener Transfer',w2:'Spezialticket',w3:'Normales Ticket',sel:'– wählen –',flex:'Flexibel – jedes Fenster',req:'Bitte alle Pflichtfelder ausfüllen.',req1:'Bitte Player-ID und Namen eintragen.',fail:'Senden fehlgeschlagen. Bitte später erneut versuchen.'},
 en:{title:'Transfer to Kingdom 331',sub:'Apply for a spot in our kingdom.',st1:'1 Profile',st2:'2 Troops',st3:'3 Details',h1:'Step 1: Your profile',h1t:'Find your player ID and name on your in-game Governor Profile.',pid:'Player ID *',name:'Player name *',shot1:'Governor Profile screenshot',pick:'📸 Choose screenshot',next:'Next',back:'Back',h2:'Step 2: Troops overview',h2t:'Governor Profile → Squad → screenshot of the troops overview.',h3:'Step 3: Details',ally:'Which alliance(s)? *',power:'Power (in millions) *',powerh:'850M = enter 850.',bld:'Building levels *',troops:'Troop tiers *',bar:'Barracks',sta:'Stables',ran:'Range',inf:'Infantry',cav:'Cavalry',arc:'Archer',cur:'Which alliance are you coming from? *',dc:'Discord (optional)',ref:'Referred by (optional)',drop:'Willing to drop power for the transfer limit? *',droph:'You may need to dismiss troops.',win:'Preferred transfer window *',note:'Notes (optional)',submit:'Submit application',done:'✅ Application sent',donet:'The alliance leadership will review it and get back to you.',yes:'Yes',no:'No',mys:'Mystic Trial level *',srv:'Which kingdom / server are you coming from? *',w1:'Open transfer',w2:'Special ticket',w3:'Normal ticket',sel:'– select –',flex:'Flexible – any window',req:'Please fill in all required fields.',req1:'Please enter player ID and name.',fail:'Sending failed. Please try again later.'}};
-var lang=(navigator.language||'de').slice(0,2)==='en'?'en':'de';
+var lang='en';try{lang=localStorage.getItem('k331lang')||'en'}catch(e){}
 function $(i){return document.getElementById(i)}
 function t(k){return L[lang][k]}
 function opts(id,a,first){var s=$(id),v=s.value;s.innerHTML='<option value="">'+first+'</option>'+a.map(function(x){return '<option value="'+x[0]+'">'+x[1]+'</option>'}).join('');s.value=v}
@@ -97,7 +97,7 @@ function render(){
  opts('drop',[['ja',t('yes')],['nein',t('no')]],t('sel'));
  opts('win',[['Offener Transfer',t('w1')],['Spezialticket',t('w2')],['Normales Ticket',t('w3')]],t('sel'));
 }
-$('lang').onchange=function(){lang=this.value;render()};
+$('lang').onchange=function(){lang=this.value;try{localStorage.setItem('k331lang',lang)}catch(e){}render()};
 $('ally').innerHTML=C.alliances.map(function(a){return '<label><input type="checkbox" value="'+a+'"> '+a+'</label>'}).join('');
 render();
 function prev(f,i){$(f).onchange=function(){var x=this.files[0];if(!x)return;$(i).src=URL.createObjectURL(x);$(i).hidden=false}}
