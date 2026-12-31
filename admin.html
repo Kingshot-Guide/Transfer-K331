@@ -45,8 +45,8 @@ button.sec{background:transparent;color:var(--text);border:1px solid var(--line)
 <script>
 var C={url:'https://zuczakllyyprtozcxhco.supabase.co',key:'sb_publishable__7d-9wpUqApzM3UUeVIQrQ_iOu1SgLg'};
 var L={
-de:{title:'Bewerbungen Kingdom 331',em:'E-Mail',pw:'Passwort',login:'Anmelden',lfail:'Anmeldung fehlgeschlagen.',all:'Alle',neu:'neu',angenommen:'angenommen',abgelehnt:'abgelehnt',reload:'Neu laden',logout:'Abmelden',bulkR:'Alle abgelehnten löschen',bulkA:'Alle angenommenen löschen',none:'Keine Bewerbungen.',loadfail:'Laden fehlgeschlagen. Bitte neu anmelden.',power:'Macht',mio:'Mio.',ally:'Allianzen',bar:'Kaserne',inf:'Inf',sta:'Stall',cav:'Kav',ran:'Schießstand',arc:'Bogen',mys:'Prüfungslevel',srv:'Königreich',from:'Kommt aus Allianz',dc:'Discord',ref:'Empfohlen',drop:'Macht senken',win:'Fenster',s1:'Profil-Screenshot',s2:'Truppen-Screenshot',acc:'Annehmen',rej:'Ablehnen',back:'Zurück auf neu',del:'Löschen',copyAll:'Alle IDs kopieren',copied:'Kopiert ✓',cdel:'Bewerbung endgültig löschen?',cbulk:'Alle Bewerbungen endgültig löschen mit Status: ',nobulk:'Keine Bewerbungen mit diesem Status.',delfail:'Löschen fehlgeschlagen. Bitte das SQL-Update in Supabase ausführen.',loading:'Lädt…',close:'Tippen zum Schließen',shotfail:'Screenshot konnte nicht geladen werden.',yes:'Ja',no:'Nein',w1:'Offener Transfer',w2:'Spezialticket',w3:'Normales Ticket',flex:'Flexibel'},
-en:{title:'Applications Kingdom 331',em:'Email',pw:'Password',login:'Log in',lfail:'Login failed.',all:'All',neu:'new',angenommen:'accepted',abgelehnt:'rejected',reload:'Reload',logout:'Log out',bulkR:'Delete all rejected',bulkA:'Delete all accepted',none:'No applications.',loadfail:'Loading failed. Please log in again.',power:'Power',mio:'M',ally:'Alliances',bar:'Barracks',inf:'Inf',sta:'Stables',cav:'Cav',ran:'Range',arc:'Archer',mys:'Mystic Trial',srv:'Kingdom',from:'Coming from alliance',dc:'Discord',ref:'Referred by',drop:'Drop power',win:'Window',s1:'Profile screenshot',s2:'Troops screenshot',acc:'Accept',rej:'Reject',back:'Back to new',del:'Delete',copyAll:'Copy all IDs',copied:'Copied ✓',cdel:'Delete this application permanently?',cbulk:'Permanently delete all applications with status: ',nobulk:'No applications with this status.',delfail:'Delete failed. Please run the SQL update in Supabase.',loading:'Loading…',close:'Tap to close',shotfail:'Could not load screenshot.',yes:'Yes',no:'No',w1:'Open transfer',w2:'Special ticket',w3:'Normal ticket',flex:'Flexible'}};
+de:{title:'Bewerbungen Kingdom 331',em:'E-Mail',pw:'Passwort',login:'Anmelden',lfail:'Anmeldung fehlgeschlagen.',all:'Alle',neu:'neu',angenommen:'angenommen',abgelehnt:'abgelehnt',reload:'Neu laden',logout:'Abmelden',bulkR:'Alle abgelehnten löschen',bulkA:'Alle angenommenen löschen',none:'Keine Bewerbungen.',loadfail:'Laden fehlgeschlagen. Bitte neu anmelden.',power:'Macht',mio:'Mio.',ally:'Allianzen',bar:'Kaserne',inf:'Inf',sta:'Stall',cav:'Kav',ran:'Schießstand',arc:'Bogen',mys:'Prüfungslevel',srv:'Königreich',from:'Kommt aus Allianz',dc:'Discord',ref:'Empfohlen',drop:'Macht senken',win:'Fenster',s1:'Profil-Screenshot',s2:'Truppen-Screenshot',acc:'Annehmen',rej:'Ablehnen',back:'Zurück auf neu',del:'Löschen',copyAll:'Alle IDs kopieren',copied:'Kopiert ✓',edit:'Bearbeiten',save:'Speichern',cancel:'Abbrechen',nm:'Name',pid:'Player-ID',notel:'Anmerkung',powerm:'Macht',bil:'Mrd.',neednp:'Name und Player-ID dürfen nicht leer sein.',badid:'Player-ID: nur Zahlen, 4 bis 9 Stellen.',editfail:'Speichern fehlgeschlagen.',cdel:'Bewerbung endgültig löschen?',cbulk:'Alle Bewerbungen endgültig löschen mit Status: ',nobulk:'Keine Bewerbungen mit diesem Status.',delfail:'Löschen fehlgeschlagen. Bitte das SQL-Update in Supabase ausführen.',loading:'Lädt…',close:'Tippen zum Schließen',shotfail:'Screenshot konnte nicht geladen werden.',yes:'Ja',no:'Nein',w1:'Offener Transfer',w2:'Spezialticket',w3:'Normales Ticket',flex:'Flexibel'},
+en:{title:'Applications Kingdom 331',em:'Email',pw:'Password',login:'Log in',lfail:'Login failed.',all:'All',neu:'new',angenommen:'accepted',abgelehnt:'rejected',reload:'Reload',logout:'Log out',bulkR:'Delete all rejected',bulkA:'Delete all accepted',none:'No applications.',loadfail:'Loading failed. Please log in again.',power:'Power',mio:'M',ally:'Alliances',bar:'Barracks',inf:'Inf',sta:'Stables',cav:'Cav',ran:'Range',arc:'Archer',mys:'Mystic Trial',srv:'Kingdom',from:'Coming from alliance',dc:'Discord',ref:'Referred by',drop:'Drop power',win:'Window',s1:'Profile screenshot',s2:'Troops screenshot',acc:'Accept',rej:'Reject',back:'Back to new',del:'Delete',copyAll:'Copy all IDs',copied:'Copied ✓',edit:'Edit',save:'Save',cancel:'Cancel',nm:'Name',pid:'Player ID',notel:'Note',powerm:'Power',bil:'B',neednp:'Name and player ID must not be empty.',badid:'Player ID: numbers only, 4 to 9 digits.',editfail:'Saving failed.',cdel:'Delete this application permanently?',cbulk:'Permanently delete all applications with status: ',nobulk:'No applications with this status.',delfail:'Delete failed. Please run the SQL update in Supabase.',loading:'Loading…',close:'Tap to close',shotfail:'Could not load screenshot.',yes:'Yes',no:'No',w1:'Open transfer',w2:'Special ticket',w3:'Normal ticket',flex:'Flexible'}};
 var VM={ja:'yes',nein:'no','Offener Transfer':'w1','Spezialticket':'w2','Normales Ticket':'w3','Flexibel':'flex'};
 var lang='en',tok=null,data=null;
 try{lang=localStorage.getItem('k331lang')||'en'}catch(e){lang='en'}
@@ -82,14 +82,14 @@ function render(a){
   var d=new Date(x.created_at).toLocaleString(lang==='de'?'de-DE':'en-GB');
   return '<div class="card"><div class="head"><strong>'+esc(x.name)+' <span class="muted" style="cursor:pointer" onclick="cp(\''+esc(x.player_id)+'\',this)">#'+esc(x.player_id)+' ⧉</span></strong><span class="badge '+esc(x.status)+'">'+esc(t(x.status))+'</span></div>'
   +'<div class="muted">'+esc(d)+'</div><div class="grid">'
-  +row('power',x.power_m+' '+t('mio'))+row('ally',x.alliances)+row('mys',x.mystic_trial)+row('srv',x.origin_server)+row('from',x.current_alliance)
+  +row('power',fmtP(x.power_m))+row('ally',x.alliances)+row('mys',x.mystic_trial)+row('srv',x.origin_server)+row('from',x.current_alliance)
   +row('bar',x.barracks)+row('inf',x.inf)+row('sta',x.stables)+row('cav',x.cav)+row('ran',x.range_lvl)+row('arc',x.arc)
   +row('dc',x.discord)+row('ref',x.referred_by)+row('drop',tv(x.drop_power))+row('win',tv(x.transfer_window))+'</div>'
   +(x.note?'<div>'+esc(x.note)+'</div>':'')
   +'<div class="acts">'
   +(x.profile_path?'<button class="sec" onclick="shot(\''+esc(x.profile_path)+'\')">'+esc(t('s1'))+'</button>':'')
   +(x.troops_path?'<button class="sec" onclick="shot(\''+esc(x.troops_path)+'\')">'+esc(t('s2'))+'</button>':'')
-  +'<button onclick="setS(\''+esc(x.id)+'\',\'angenommen\')">'+esc(t('acc'))+'</button><button class="sec" onclick="setS(\''+esc(x.id)+'\',\'abgelehnt\')">'+esc(t('rej'))+'</button><button class="sec" onclick="setS(\''+esc(x.id)+'\',\'neu\')">'+esc(t('back'))+'</button><button class="sec" style="color:var(--bad)" onclick="del(\''+esc(x.id)+'\',\''+esc(x.profile_path||'')+'\',\''+esc(x.troops_path||'')+'\')">'+esc(t('del'))+'</button></div></div>'
+  +'<button onclick="setS(\''+esc(x.id)+'\',\'angenommen\')">'+esc(t('acc'))+'</button><button class="sec" onclick="setS(\''+esc(x.id)+'\',\'abgelehnt\')">'+esc(t('rej'))+'</button><button class="sec" onclick="setS(\''+esc(x.id)+'\',\'neu\')">'+esc(t('back'))+'</button><button class="sec" onclick="edit(\''+esc(x.id)+'\')">'+esc(t('edit'))+'</button><button class="sec" style="color:var(--bad)" onclick="del(\''+esc(x.id)+'\',\''+esc(x.profile_path||'')+'\',\''+esc(x.troops_path||'')+'\')">'+esc(t('del'))+'</button></div></div>'
  }).join('')
 }
 function rmFiles(p){if(p.length)fetch(C.url+'/storage/v1/object/screenshots',{method:'DELETE',headers:H({'Content-Type':'application/json'}),body:JSON.stringify({prefixes:p})}).catch(function(){})}
@@ -121,6 +121,39 @@ function copyAll(b){
  if(!data||!data.length)return;
  var seen={},ids=[];data.forEach(function(x){if(!seen[x.player_id]){seen[x.player_id]=1;ids.push(x.player_id)}});
  copyText(ids.join('\n'),function(){b.textContent=t('copied')+' ('+ids.length+')';setTimeout(function(){b.textContent=t('copyAll')},1500)})
+}
+var G_=['TG8','TG7','TG6','TG5','TG4'],T_=['T11','T10','T9','T8','T7','T6','T5'];
+var SPEC=[['name','nm','t'],['player_id','pid','t'],['power_m','powerm','n'],['mystic_trial','mys','t'],['origin_server','srv','t'],['alliances','ally','t'],['current_alliance','from','t'],['barracks','bar',G_],['stables','sta',G_],['range_lvl','ran',G_],['inf','inf',T_],['cav','cav',T_],['arc','arc',T_],['discord','dc','t'],['referred_by','ref','t'],['drop_power','drop',['ja','nein']],['transfer_window','win',['Offener Transfer','Spezialticket','Normales Ticket','Flexibel']],['note','notel','a']];
+function fmtP(v){if(v==null)return null;v=+v;if(v>=1000)return (Math.round(v/10)/100)+' '+t('bil');return v+' '+t('mio')}
+function edit(id){
+ var x=null;for(var i=0;i<(data||[]).length;i++)if(data[i].id===id)x=data[i];
+ if(!x)return;
+ var h='';
+ SPEC.forEach(function(s){
+  var f=s[0],v=x[f]==null?'':String(x[f]),k=s[2],c;
+  if(k==='t')c='<input data-f="'+f+'" value="'+esc(v===''?'':v).replace(/^–$/,'')+'">';
+  else if(k==='n')c='<input data-f="'+f+'" type="number" step="any" min="0" value="'+esc(v)+'">';
+  else if(k==='a')c='<textarea data-f="'+f+'" rows="3" style="width:100%;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px">'+esc(v)+'</textarea>';
+  else{var o=k.slice();if(v&&o.indexOf(v)<0)o.unshift(v);
+   c='<select data-f="'+f+'"><option value="">–</option>'+o.map(function(a){return '<option value="'+esc(a)+'"'+(a===v?' selected':'')+'>'+esc(tv(a))+'</option>'}).join('')+'</select>'}
+  var lab=t(s[1]);if(f==='power_m')lab+=' ('+t('mio')+')';
+  h+='<label style="display:block;font-weight:600;font-size:.85rem;margin:10px 0 4px">'+esc(lab)+'</label>'+c
+ });
+ var ov=document.createElement('div');ov.id='ed';
+ ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:98;overflow:auto;padding:14px';
+ ov.innerHTML='<div style="max-width:560px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px"><h2 style="margin:0 0 4px;font-size:1.1rem">'+esc(t('edit'))+'</h2>'+h
+  +'<div class="acts" style="margin-top:16px"><button onclick="saveEdit(\''+esc(id)+'\')">'+esc(t('save'))+'</button><button class="sec" onclick="document.getElementById(\'ed\').remove()">'+esc(t('cancel'))+'</button></div></div>';
+ document.body.appendChild(ov)
+}
+function saveEdit(id){
+ var body={};
+ document.querySelectorAll('#ed [data-f]').forEach(function(e){var k=e.getAttribute('data-f'),v=e.value.trim();body[k]=v===''?null:(k==='power_m'?parseFloat(v):v)});
+ if(!body.name||!body.player_id){alert(t('neednp'));return}
+ if(!/^\d{4,9}$/.test(body.player_id)){alert(t('badid'));return}
+ fetch(C.url+'/rest/v1/applications?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:H({'Content-Type':'application/json',Prefer:'return=representation'}),body:JSON.stringify(body)})
+ .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+ .then(function(rows){if(!rows.length)throw new Error('denied');var e=document.getElementById('ed');if(e)e.remove();load()})
+ .catch(function(){alert(t('editfail'))})
 }
 function setS(id,s){
  fetch(C.url+'/rest/v1/applications?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:H({'Content-Type':'application/json',Prefer:'return=minimal'}),body:JSON.stringify({status:s})}).then(load)
