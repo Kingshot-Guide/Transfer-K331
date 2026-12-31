@@ -37,6 +37,7 @@ button.sec{background:transparent;color:var(--text);border:1px solid var(--line)
 </div>
 <div id="app" hidden>
  <div class="bar"><select id="flt" onchange="load()"><option value=""></option><option value="neu"></option><option value="angenommen"></option><option value="abgelehnt"></option></select><button class="sec" onclick="load()" data-i="reload"></button><button class="sec" onclick="logout()" data-i="logout"></button></div>
+ <div class="bar"><button class="sec" onclick="copyAll(this)" data-i="copyAll"></button></div>
  <div class="bar" style="flex-wrap:wrap"><button class="sec" style="color:var(--bad)" onclick="bulkDel('abgelehnt')" data-i="bulkR"></button><button class="sec" style="color:var(--bad)" onclick="bulkDel('angenommen')" data-i="bulkA"></button></div>
  <div id="list"></div>
 </div>
@@ -44,8 +45,8 @@ button.sec{background:transparent;color:var(--text);border:1px solid var(--line)
 <script>
 var C={url:'https://zuczakllyyprtozcxhco.supabase.co',key:'sb_publishable__7d-9wpUqApzM3UUeVIQrQ_iOu1SgLg'};
 var L={
-de:{title:'Bewerbungen Kingdom 331',em:'E-Mail',pw:'Passwort',login:'Anmelden',lfail:'Anmeldung fehlgeschlagen.',all:'Alle',neu:'neu',angenommen:'angenommen',abgelehnt:'abgelehnt',reload:'Neu laden',logout:'Abmelden',bulkR:'Alle abgelehnten löschen',bulkA:'Alle angenommenen löschen',none:'Keine Bewerbungen.',loadfail:'Laden fehlgeschlagen. Bitte neu anmelden.',power:'Macht',mio:'Mio.',ally:'Allianzen',bar:'Kaserne',inf:'Inf',sta:'Stall',cav:'Kav',ran:'Schießstand',arc:'Bogen',mys:'Prüfungslevel',srv:'Königreich',from:'Kommt aus Allianz',dc:'Discord',ref:'Empfohlen',drop:'Macht senken',win:'Fenster',s1:'Profil-Screenshot',s2:'Truppen-Screenshot',acc:'Annehmen',rej:'Ablehnen',back:'Zurück auf neu',del:'Löschen',cdel:'Bewerbung endgültig löschen?',cbulk:'Alle Bewerbungen endgültig löschen mit Status: ',nobulk:'Keine Bewerbungen mit diesem Status.',delfail:'Löschen fehlgeschlagen. Bitte das SQL-Update in Supabase ausführen.',loading:'Lädt…',close:'Tippen zum Schließen',shotfail:'Screenshot konnte nicht geladen werden.',yes:'Ja',no:'Nein',w1:'Offener Transfer',w2:'Spezialticket',w3:'Normales Ticket',flex:'Flexibel'},
-en:{title:'Applications Kingdom 331',em:'Email',pw:'Password',login:'Log in',lfail:'Login failed.',all:'All',neu:'new',angenommen:'accepted',abgelehnt:'rejected',reload:'Reload',logout:'Log out',bulkR:'Delete all rejected',bulkA:'Delete all accepted',none:'No applications.',loadfail:'Loading failed. Please log in again.',power:'Power',mio:'M',ally:'Alliances',bar:'Barracks',inf:'Inf',sta:'Stables',cav:'Cav',ran:'Range',arc:'Archer',mys:'Mystic Trial',srv:'Kingdom',from:'Coming from alliance',dc:'Discord',ref:'Referred by',drop:'Drop power',win:'Window',s1:'Profile screenshot',s2:'Troops screenshot',acc:'Accept',rej:'Reject',back:'Back to new',del:'Delete',cdel:'Delete this application permanently?',cbulk:'Permanently delete all applications with status: ',nobulk:'No applications with this status.',delfail:'Delete failed. Please run the SQL update in Supabase.',loading:'Loading…',close:'Tap to close',shotfail:'Could not load screenshot.',yes:'Yes',no:'No',w1:'Open transfer',w2:'Special ticket',w3:'Normal ticket',flex:'Flexible'}};
+de:{title:'Bewerbungen Kingdom 331',em:'E-Mail',pw:'Passwort',login:'Anmelden',lfail:'Anmeldung fehlgeschlagen.',all:'Alle',neu:'neu',angenommen:'angenommen',abgelehnt:'abgelehnt',reload:'Neu laden',logout:'Abmelden',bulkR:'Alle abgelehnten löschen',bulkA:'Alle angenommenen löschen',none:'Keine Bewerbungen.',loadfail:'Laden fehlgeschlagen. Bitte neu anmelden.',power:'Macht',mio:'Mio.',ally:'Allianzen',bar:'Kaserne',inf:'Inf',sta:'Stall',cav:'Kav',ran:'Schießstand',arc:'Bogen',mys:'Prüfungslevel',srv:'Königreich',from:'Kommt aus Allianz',dc:'Discord',ref:'Empfohlen',drop:'Macht senken',win:'Fenster',s1:'Profil-Screenshot',s2:'Truppen-Screenshot',acc:'Annehmen',rej:'Ablehnen',back:'Zurück auf neu',del:'Löschen',copyAll:'Alle IDs kopieren',copied:'Kopiert ✓',cdel:'Bewerbung endgültig löschen?',cbulk:'Alle Bewerbungen endgültig löschen mit Status: ',nobulk:'Keine Bewerbungen mit diesem Status.',delfail:'Löschen fehlgeschlagen. Bitte das SQL-Update in Supabase ausführen.',loading:'Lädt…',close:'Tippen zum Schließen',shotfail:'Screenshot konnte nicht geladen werden.',yes:'Ja',no:'Nein',w1:'Offener Transfer',w2:'Spezialticket',w3:'Normales Ticket',flex:'Flexibel'},
+en:{title:'Applications Kingdom 331',em:'Email',pw:'Password',login:'Log in',lfail:'Login failed.',all:'All',neu:'new',angenommen:'accepted',abgelehnt:'rejected',reload:'Reload',logout:'Log out',bulkR:'Delete all rejected',bulkA:'Delete all accepted',none:'No applications.',loadfail:'Loading failed. Please log in again.',power:'Power',mio:'M',ally:'Alliances',bar:'Barracks',inf:'Inf',sta:'Stables',cav:'Cav',ran:'Range',arc:'Archer',mys:'Mystic Trial',srv:'Kingdom',from:'Coming from alliance',dc:'Discord',ref:'Referred by',drop:'Drop power',win:'Window',s1:'Profile screenshot',s2:'Troops screenshot',acc:'Accept',rej:'Reject',back:'Back to new',del:'Delete',copyAll:'Copy all IDs',copied:'Copied ✓',cdel:'Delete this application permanently?',cbulk:'Permanently delete all applications with status: ',nobulk:'No applications with this status.',delfail:'Delete failed. Please run the SQL update in Supabase.',loading:'Loading…',close:'Tap to close',shotfail:'Could not load screenshot.',yes:'Yes',no:'No',w1:'Open transfer',w2:'Special ticket',w3:'Normal ticket',flex:'Flexible'}};
 var VM={ja:'yes',nein:'no','Offener Transfer':'w1','Spezialticket':'w2','Normales Ticket':'w3','Flexibel':'flex'};
 var lang='en',tok=null,data=null;
 try{lang=localStorage.getItem('k331lang')||'en'}catch(e){lang='en'}
@@ -79,7 +80,7 @@ function render(a){
  if(!a.length){$('list').innerHTML='<p class="muted">'+esc(t('none'))+'</p>';return}
  $('list').innerHTML=a.map(function(x){
   var d=new Date(x.created_at).toLocaleString(lang==='de'?'de-DE':'en-GB');
-  return '<div class="card"><div class="head"><strong>'+esc(x.name)+' <span class="muted">#'+esc(x.player_id)+'</span></strong><span class="badge '+esc(x.status)+'">'+esc(t(x.status))+'</span></div>'
+  return '<div class="card"><div class="head"><strong>'+esc(x.name)+' <span class="muted" style="cursor:pointer" onclick="cp(\''+esc(x.player_id)+'\',this)">#'+esc(x.player_id)+' ⧉</span></strong><span class="badge '+esc(x.status)+'">'+esc(t(x.status))+'</span></div>'
   +'<div class="muted">'+esc(d)+'</div><div class="grid">'
   +row('power',x.power_m+' '+t('mio'))+row('ally',x.alliances)+row('mys',x.mystic_trial)+row('srv',x.origin_server)+row('from',x.current_alliance)
   +row('bar',x.barracks)+row('inf',x.inf)+row('sta',x.stables)+row('cav',x.cav)+row('ran',x.range_lvl)+row('arc',x.arc)
@@ -110,6 +111,16 @@ function bulkDel(s){
   .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
   .then(function(d){if(!d.length)throw new Error('denied');rmFiles(p);load()})
  }).catch(function(){alert(t('delfail'))})
+}
+function copyText(txt,done){
+ function fb(){var a=document.createElement('textarea');a.value=txt;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');if(done)done()}catch(e){}a.remove()}
+ try{navigator.clipboard.writeText(txt).then(function(){if(done)done()},fb)}catch(e){fb()}
+}
+function cp(id,el){copyText(id,function(){el.textContent='✓';setTimeout(function(){if(data)render(data)},1000)})}
+function copyAll(b){
+ if(!data||!data.length)return;
+ var seen={},ids=[];data.forEach(function(x){if(!seen[x.player_id]){seen[x.player_id]=1;ids.push(x.player_id)}});
+ copyText(ids.join('\n'),function(){b.textContent=t('copied')+' ('+ids.length+')';setTimeout(function(){b.textContent=t('copyAll')},1500)})
 }
 function setS(id,s){
  fetch(C.url+'/rest/v1/applications?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:H({'Content-Type':'application/json',Prefer:'return=minimal'}),body:JSON.stringify({status:s})}).then(load)
